@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MatSwap — Free Marketplace for Gold Coast Tradies</title>
+  <meta name="description" content="MatSwap - Free marketplace for Gold Coast tradies to buy and sell leftover building materials">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="MatSwap — Stop Throwing Money In The Skip">
+  <meta property="og:description" content="Free marketplace for Gold Coast tradies to buy and sell leftover building materials. Costs nothing to list.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://matswap.com.au">
+  <meta property="og:image" content="2A9EC0E0-D955-4D61-A3C9-1B1499C4B7C4.PNG">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --green: #1a3c2e;
+      --green-light: #224d3b;
+      --yellow: #f5a623;
+      --yellow-dark: #d9901a;
+      --white: #ffffff;
+      --white-60: rgba(255,255,255,0.6);
+      --white-15: rgba(255,255,255,0.15);
+      --white-08: rgba(255,255,255,0.08);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--green);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px 64px;
+      text-align: center;
+      position: relative;
+      background-image: url('timber.png');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(26,60,46,0.82) 0%,
+        rgba(26,60,46,0.75) 50%,
+        rgba(26,60,46,0.92) 100%
+      );
+      pointer-events: none;
+    }
+
+    .logo-wrap {
+      margin-bottom: 40px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .logo-wrap img {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      display: block;
+    }
+
+    .hero-headline {
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .hero-headline .hl {
+      color: var(--yellow);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 400;
+      color: var(--white-60);
+      max-width: 480px;
+      line-height: 1.6;
+      margin-bottom: 36px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .btn-cta {
+      display: inline-block;
+      background: var(--yellow);
+      color: #111;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 18px 40px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      animation: fadeUp 0.7s 0.3s ease both, pulse 2.5s 1.5s ease-in-out infinite;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-cta:hover {
+      background: var(--yellow-dark);
+      transform: translateY(-2px);
+      animation: none;
+    }
+
+    .btn-cta:active {
+      transform: translateY(0);
+    }
+
+    /* ─── STATS ─── */
+    .stats {
+      display: flex;
+      gap: 12px;
+      margin-top: 56px;
+      animation: fadeUp 0.7s 0.45s ease both;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white-08);
+      border: 1px solid var(--white-15);
+      border-radius: 100px;
+      padding: 10px 18px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .stat-icon {
+      font-size: 1.1rem;
+    }
+
+    /* ─── ABOUT SECTION ─── */
+    .about {
+      padding: 80px 24px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .about-text {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .about-text h2 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .about-text h2 span {
+      color: var(--yellow);
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      color: var(--white-60);
+      line-height: 1.7;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .photo-grid-item {
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      position: relative;
+    }
+
+    .photo-grid-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-grid-item:hover img {
+      transform: scale(1.04);
+    }
+
+    @media (max-width: 480px) {
+      .photo-grid {
+        gap: 10px;
+      }
+      .photo-grid-item {
+        aspect-ratio: 1/1;
+      }
+    }
+
+    /* ─── WAITLIST SECTION ─── */
+    .waitlist {
+      padding: 80px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--white-60);
+      text-align: center;
+      max-width: 400px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+
+    .form-card {
+      background: var(--white-08);
+      border: 1px solid var(--white-15);
+      border-radius: 20px;
+      padding: 40px 32px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--white-60);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid var(--white-15);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(255,255,255,0.5)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      background-color: rgba(255,255,255,0.06);
+      padding-right: 44px;
+      cursor: pointer;
+    }
+
+    .form-group select option {
+      background: #1a3c2e;
+      color: #fff;
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255,255,255,0.3);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--yellow);
+    }
+
+    .form-optional {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+      font-weight: 400;
+      margin-left: 4px;
+    }
+
+    /* Mailchimp honeypot */
+    .mc-field-hidden {
+      position: absolute;
+      left: -5000px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--yellow);
+      color: #111;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-submit:hover {
+      background: var(--yellow-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ─── THANK YOU ─── */
+    .thankyou {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 32px 0;
+    }
+
+    .thankyou-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+
+    .thankyou h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .thankyou p {
+      color: var(--white-60);
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 360px;
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      width: calc(100% - 48px);
+      max-width: 480px;
+      height: 1px;
+      background: var(--white-15);
+      margin: 0 auto;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.25);
+      font-weight: 500;
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245,166,35,0.4); }
+      50%       { box-shadow: 0 0 0 14px rgba(245,166,35,0); }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 480px) {
+      .form-card {
+        padding: 28px 20px;
+      }
+      .stats {
+        gap: 8px;
+      }
+      .stat {
+        font-size: 0.8rem;
+        padding: 8px 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="logo-wrap">
+      <img src="logo.png" alt="MatSwap" id="logo">
+    </div>
+
+    <h1 class="hero-headline">Stop Throwing Money<br>In <span class="hl">The Skip</span></h1>
+
+    <p class="hero-sub">Free marketplace for Gold Coast tradies to buy and sell leftover building materials. Costs nothing to list.</p>
+
+    <a href="#waitlist" class="btn-cta">Join the Waitlist</a>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-icon">🏷️</span> Free to list</div>
+      <div class="stat"><span class="stat-icon">📍</span> Gold Coast</div>
+      <div class="stat"><span class="stat-icon">💰</span> Make money from waste</div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT / PHOTOS ─── -->
+  <section class="about">
+    <div class="about-text reveal">
+      <h2>Australia's home for <span>cheap construction materials</span></h2>
+      <p>MatSwap connects builders, tradies and developers so excess materials get a second life instead of hitting the skip. Buy what you need cheap. Sell what you don't. Everyone saves.</p>
+    </div>
+
+    <div class="photo-grid">
+      <div class="photo-grid-item reveal">
+        <img src="cement.png" alt="Cement and concrete supplies">
+      </div>
+      <div class="photo-grid-item reveal">
+        <img src="materials.png" alt="Construction materials and equipment">
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ─── WAITLIST ─── -->
+  <section class="waitlist" id="waitlist">
+    <p class="section-label reveal">Join the waitlist</p>
+    <h2 class="section-title reveal">Be first when we launch</h2>
+    <p class="section-sub reveal">Launching on the Gold Coast soon. Get early access and start turning your leftover materials into cash.</p>
+
+    <div class="form-card reveal">
+      <form id="mc-form" action="https://matswap.us13.list-manage.com/subscribe/post?u=70e83c322cb986b6d092408c0&id=c586482c00&f_id=002b8eeaf0" method="post" novalidate>
+
+        <div class="form-group">
+          <label for="fname">First name</label>
+          <input type="text" id="fname" name="FNAME" placeholder="Mick" required autocomplete="given-name">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="EMAIL" placeholder="mick@tradeco.com.au" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone number <span class="form-optional">(optional)</span></label>
+          <input type="tel" id="phone" name="PHONE" placeholder="04XX XXX XXX" autocomplete="tel">
+        </div>
+
+        <div class="form-group">
+          <label for="trade">What's your trade?</label>
+          <select id="trade" name="MMERGE4" required>
+            <option value="" disabled selected>Select your trade</option>
+            <option value="Builder">Builder</option>
+            <option value="Carpenter">Carpenter</option>
+            <option value="Electrician">Electrician</option>
+            <option value="Plumber">Plumber</option>
+            <option value="Concreter">Concreter</option>
+            <option value="Tiler">Tiler</option>
+            <option value="Painter">Painter</option>
+            <option value="Demolition">Demolition</option>
+            <option value="Developer">Developer</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <!-- Mailchimp honeypot (bot trap) -->
+        <div class="mc-field-hidden" aria-hidden="true">
+          <input type="text" name="b_70e83c322cb986b6d092408c0_c586482c00" tabindex="-1" value="">
+        </div>
+
+        <button type="submit" class="btn-submit" id="submit-btn">Sign me up — It's free</button>
+      </form>
+
+      <div class="thankyou" id="thankyou">
+        <div class="thankyou-icon">🎉</div>
+        <h2>You're on the list!</h2>
+        <p>We'll hit you up when MatSwap goes live on the Gold Coast.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>matswap.com.au</footer>
+
+  <!-- Mailchimp validation script -->
+  <script type="text/javascript" src="//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js"></script>
+
+  <script>
+    // ─── LOGO: remove white background via canvas BFS flood-fill ───
+    (function () {
+      var img = document.getElementById('logo');
+
+      function isWhite(d, i) {
+        return d[i] > 220 && d[i+1] > 220 && d[i+2] > 220;
+      }
+
+      function process() {
+        try {
+          var canvas = document.createElement('canvas');
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          var imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          var d = imageData.data;
+          var w = canvas.width, h = canvas.height;
+          var visited = new Uint8Array(w * h);
+          var queue = [0, w - 1, w * (h - 1), w * h - 1];
+          var head = 0;
+          for (var s = 0; s < queue.length; s++) visited[queue[s]] = 1;
+
+          while (head < queue.length) {
+            var px = queue[head++];
+            var x = px % w, y = Math.floor(px / w);
+            var n = px * 4;
+            if (!isWhite(d, n)) continue;
+            d[n + 3] = 0;
+            var neighbors = [px - 1, px + 1, px - w, px + w];
+            for (var k = 0; k < neighbors.length; k++) {
+              var np = neighbors[k];
+              var nx = np % w;
+              if (np < 0 || np >= w * h) continue;
+              if (k === 0 && x === 0) continue;
+              if (k === 1 && x === w - 1) continue;
+              if (!visited[np]) { visited[np] = 1; queue.push(np); }
+            }
+          }
+
+          ctx.putImageData(imageData, 0, 0);
+          img.src = canvas.toDataURL();
+        } catch (e) { /* CORS fallback — logo still shows with border-radius */ }
+      }
+
+      if (img.complete && img.naturalWidth) {
+        process();
+      } else {
+        img.addEventListener('load', process);
+      }
+    })();
+
+    // ─── SCROLL REVEAL ───
+    (function () {
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          el.classList.add('visible');
+        });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    })();
+
+    // ─── FORM SUBMIT via JSONP ───
+    (function () {
+      var form    = document.getElementById('mc-form');
+      var btn     = document.getElementById('submit-btn');
+      var thankyou = document.getElementById('thankyou');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var fname = form.querySelector('[name="FNAME"]').value.trim();
+        var email = form.querySelector('[name="EMAIL"]').value.trim();
+        var trade = form.querySelector('[name="MMERGE4"]').value;
+
+        if (!fname)                                            { alert('Please enter your first name.');        return; }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Please enter a valid email address.'); return; }
+        if (!trade)                                            { alert('Please select your trade.');             return; }
+
+        btn.disabled = true;
+        btn.textContent = 'Signing you up…';
+
+        var cbName = 'mcCb_' + Date.now();
+        var params = new URLSearchParams(new FormData(form));
+        var src = form.action.replace('/post?', '/post-json?') + '&' + params.toString() + '&c=' + cbName;
+        var script = document.createElement('script');
+
+        function done() {
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+          form.style.display = 'none';
+          thankyou.style.display = 'flex';
+        }
+
+        window[cbName] = done;
+        script.src = src;
+        document.body.appendChild(script);
+
+        // Fallback if JSONP callback never fires
+        setTimeout(function () { if (window[cbName]) done(); }, 7000);
+      });
+    })();
+  </script>
+
+</body>
+</html>
